@@ -1,0 +1,4 @@
+business_name,website,phone,email,city,industry,reviews,review_growth,mobile_problem,slow_website,no_lead_form,ads_running,hiring,new_location,new_services,rebrand,active_social
+Acme Roofing,http://acmeroofing.example,555-0101,hello@acme.example,Springfield,Roofing,138,32,yes,yes,yes,yes,yes,no,yes,no,yes
+Bright Dental,https://brightdental.example,555-0102,office@bright.example,Riverton,Dental,54,12,no,no,yes,no,no,yes,no,yes,yes
+New Leaf Landscaping,,555-0103,,Lakeside,Landscaping,29,8,no,no,no,no,yes,no,yes,no,yes
