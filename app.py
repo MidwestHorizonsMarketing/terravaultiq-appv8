@@ -4,6 +4,7 @@ import streamlit as st
 
 from components.dashboard import render_dashboard
 from components.forms import project_picker
+from components.theme import apply_theme
 from config.settings import settings
 from core.auth import login_ui
 from core.navigation import sidebar_nav
@@ -15,10 +16,13 @@ from modules.audience_builder.ui import render as render_audience_builder
 from modules.geo_tool.ui import render as render_geo_tool
 from modules.leadgen.ui import render as render_leadgen
 from modules.lookback_intelligence.ui import render as render_lookback
+from modules.outreach.ui import render as render_outreach
 from modules.reports.ui import render as render_reports
+from modules.website_opportunities.ui import render as render_website_opportunities
 
 st.set_page_config(page_title=settings.app_name, page_icon="📍", layout="wide")
 init_session()
+apply_theme()
 
 if st.session_state.user is None:
     user = login_ui()
@@ -28,25 +32,21 @@ if st.session_state.user is None:
     st.stop()
 
 user = st.session_state.user
-st.sidebar.title("TerravaultIQ")
+st.sidebar.title("TerraVaultIQ")
 st.sidebar.caption(f"{user['name']} · {user['role']}")
 
 if st.sidebar.button("Logout"):
-    st.session_state.user = None
-    st.session_state.active_project_id = None
+    for key in list(st.session_state.keys()):
+        del st.session_state[key]
     st.rerun()
 
 projects = list_projects()
 active_project_id = project_picker(projects)
 if active_project_id:
     st.session_state.active_project_id = active_project_id
-
-project = None
-if st.session_state.active_project_id:
-    project = load_project(st.session_state.active_project_id)
+project = load_project(st.session_state.active_project_id) if st.session_state.active_project_id else None
 
 page = sidebar_nav(user["role"])
-
 if page == "dashboard":
     render_dashboard()
 elif page == "projects":
@@ -59,10 +59,14 @@ elif page == "audience_builder":
     render_audience_builder(user, project)
 elif page == "leadgen":
     render_leadgen(user, project)
+elif page == "website_opportunities":
+    render_website_opportunities(user, project)
+elif page == "outreach":
+    render_outreach(user, project)
 elif page == "activation":
     render_activation(user, project)
 elif page == "reports":
     render_reports(user, project)
 elif page == "admin":
     st.title("Admin")
-    st.write("Use this page for user controls, permissions, settings, and future white-label options.")
+    st.write("User controls, permissions, settings, and future white-label options.")
